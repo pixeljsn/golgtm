@@ -1,4 +1,4 @@
-SERVICES := portkey-gateway llm1 llm2 prompt-router policy telemetry-sink
+SERVICES := one-gateway llm1 llm2 prompt-router policy telemetry-sink
 
 .PHONY: fmt test build run-all docker-build clean
 

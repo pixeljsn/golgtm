@@ -5,11 +5,11 @@ COPY chaos ./chaos
 COPY observability ./observability
 COPY scenarios ./scenarios
 COPY services ./services
-RUN go build -o /out/portkey-gateway ./services/portkey-gateway
+RUN go build -o /out/one-gateway ./services/one-gateway
 
 FROM alpine:3.20
 WORKDIR /app
-COPY --from=builder /out/portkey-gateway /app/portkey-gateway
+COPY --from=builder /out/one-gateway /app/one-gateway
 COPY --from=builder /src/scenarios /app/scenarios
 EXPOSE 8080 8081 8082 8083 8084 8085
-ENTRYPOINT ["/app/portkey-gateway"]
+ENTRYPOINT ["/app/one-gateway"]

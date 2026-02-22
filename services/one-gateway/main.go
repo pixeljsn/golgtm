@@ -17,7 +17,7 @@ func main() {
 	defer shutdown(context.Background())
 
 	metrics := observability.NewMetrics()
-	logger := observability.NewLogger("portkey-gateway", os.Stdout)
+	logger := observability.NewLogger("one-gateway", os.Stdout)
 	chaosRuntime := chaos.NewRuntime()
 	_ = chaosRuntime.Load("scenarios/scenario-latency.yaml")
 
@@ -61,8 +61,8 @@ func main() {
 		}
 
 		latency := time.Since(start)
-		metrics.Record("portkey-gateway", "/chat", r.Method, strconv.Itoa(status), latency.Seconds())
-		logger.Emit(observability.LogEvent{TraceID: span.TraceID, SpanID: span.SpanID, RequestID: r.Header.Get("X-Request-ID"), LatencyMS: latency.Milliseconds(), StatusCode: status, Error: errMsg, Message: "portkey chat request complete"})
+		metrics.Record("one-gateway", "/chat", r.Method, strconv.Itoa(status), latency.Seconds())
+		logger.Emit(observability.LogEvent{TraceID: span.TraceID, SpanID: span.SpanID, RequestID: r.Header.Get("X-Request-ID"), LatencyMS: latency.Milliseconds(), StatusCode: status, Error: errMsg, Message: "one gateway chat request complete"})
 	})
 
 	_ = http.ListenAndServe(":8080", mux)

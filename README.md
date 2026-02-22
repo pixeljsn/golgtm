@@ -4,7 +4,7 @@ GoFaultLine is a Go-based microservices observability lab that simulates realist
 
 ## Portkey-style simulation services
 
-- `portkey-gateway` (`:8080`) -> `/chat`, `/metrics` (primary + fallback routing)
+- `one-gateway` (`:8080`) -> `/chat`, `/metrics` (primary + fallback routing)
 - `llm1` (`:8081`) -> `/generate`, `/metrics` (primary provider)
 - `llm2` (`:8082`) -> `/generate`, `/metrics` (fallback provider)
 - `prompt-router` (`:8083`) -> `/route`, `/metrics`
@@ -30,7 +30,7 @@ go run ./services/prompt-router &
 go run ./services/policy &
 go run ./services/llm1 &
 go run ./services/llm2 &
-go run ./services/portkey-gateway &
+go run ./services/one-gateway &
 curl -i localhost:8080/chat
 curl -s localhost:8080/metrics
 ```

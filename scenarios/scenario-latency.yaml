@@ -1,0 +1,15 @@
+chaos:
+  latency:
+    enabled: true
+    min_ms: 200
+    max_ms: 1200
+  cpu:
+    enabled: false
+    cores: 1
+    burn_percentage: 0
+  errors:
+    enabled: true
+    rate: 0.2
+  network:
+    enabled: false
+    drop_rate: 0
